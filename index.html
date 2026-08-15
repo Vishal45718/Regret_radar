@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regret Radar</title>
+  <meta name="description" content="Think it through before you do it. A simple decision-making tool." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-left">
+        <h1 class="logo">Regret Radar</h1>
+        <p class="subtitle">Think it through before you do it.</p>
+      </div>
+      <div class="header-right">
+        <button id="nav-history-btn" class="nav-btn">History</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- INPUT SCREEN -->
+      <section id="input-screen" class="screen active">
+        <div class="input-container">
+          <h2 class="section-title">What's on your mind?</h2>
+          <textarea
+            id="decision-input"
+            placeholder="Should I...?"
+            rows="4"
+          ></textarea>
+          
+          <div class="suggestions">
+            <span class="suggestions-label">Try:</span>
+            <button class="suggestion-link" data-text="Buy the ₹80,000 laptop">Buy the ₹80,000 laptop</button>
+            <button class="suggestion-link" data-text="Quit my job and build a startup">Quit my job and build a startup</button>
+            <button class="suggestion-link" data-text="Move to another city">Move to another city</button>
+            <button class="suggestion-link" data-text="Send the message">Send the message</button>
+          </div>
+
+          <div class="actions">
+            <button id="simulate-btn" class="btn-primary">See both futures &rarr;</button>
+          </div>
+          <p class="disclaimer">AI-generated reflection, not a prediction.</p>
+        </div>
+      </section>
+
+      <!-- HISTORY SCREEN -->
+      <section id="history-section" class="screen">
+        <div class="history-container">
+          <div class="history-header">
+            <h2 class="section-title">Previous decisions</h2>
+            <button id="close-history-btn" class="btn-text">Back</button>
+          </div>
+          <div id="history-list" class="history-list"></div>
+          <button id="clear-history-btn" class="btn-text btn-danger" style="margin-top: 24px;">Clear History</button>
+        </div>
+      </section>
+
+      <!-- LOADING SCREEN -->
+      <section id="loading-screen" class="screen">
+        <div class="loading-container">
+          <p class="loading-text" id="loading-sub">Analyzing decision...</p>
+        </div>
+      </section>
+
+      <!-- RESULTS SCREEN -->
+      <section id="results-screen" class="screen">
+        <div class="results-header">
+          <p class="label">YOUR DECISION</p>
+          <h2 class="results-decision" id="results-decision-text"></h2>
+          <button id="new-decision-btn" class="btn-secondary">&larr; New decision</button>
+        </div>
+
+        <div class="results-grid">
+          <div class="futures-container" style="margin-bottom: 48px;">
+            <h3 class="label">TWO POSSIBLE FUTURES</h3>
+            <div class="cards-row">
+              <div class="future-card">
+                <div class="card-header">DO IT</div>
+                <div class="card-body">
+                  <div class="stat">
+                    <span class="stat-label">Outcome Score</span>
+                    <span class="stat-val" id="do-outcome"></span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-label">Regret Prob.</span>
+                    <span class="stat-val" id="do-regret"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="future-card">
+                <div class="card-header">DON'T DO IT</div>
+                <div class="card-body">
+                  <div class="stat">
+                    <span class="stat-label">Outcome Score</span>
+                    <span class="stat-val" id="dont-outcome"></span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-label">Regret Prob.</span>
+                    <span class="stat-val" id="dont-regret"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="regret-container">
+            <div class="regret-header">
+              <span class="label">Regret risk</span>
+              <span class="regret-value"><span id="gauge-number">0</span> / 100</span>
+              <span class="regret-level" id="gauge-label"></span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="gauge-fill"></div>
+            </div>
+            <p class="regret-desc" id="regret-desc"></p>
+          </div>
+        </div>
+
+        <div class="future-you-container">
+          <p class="label">FUTURE YOU SAYS...</p>
+          <blockquote id="future-you-quote"></blockquote>
+        </div>
+
+        <div class="comparison-container">
+          <p class="label">COMPARISON</p>
+          <div class="card">
+            <table class="clean-table" id="tradeoff-grid">
+              <!-- populated by JS -->
+            </table>
+          </div>
+        </div>
+
+        <div class="timeline-container">
+          <p class="label">TIMELINE</p>
+          <div class="timeline-tabs">
+            <button class="timeline-tab active" id="tab-do" data-tab="do">DO IT</button>
+            <button class="timeline-tab" id="tab-dont" data-tab="dont">DON'T DO IT</button>
+          </div>
+          <div class="timeline" id="timeline-do"></div>
+          <div class="timeline" id="timeline-dont" style="display:none;"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="error-toast" class="toast"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
